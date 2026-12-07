@@ -1,24 +1,9 @@
-# Bundler cache
-.bundle
-vendor
-Gemfile.lock
+# Hugo
+public/
+resources/_gen/
+.hugo_build.lock
 
-# Jekyll cache
-.jekyll-cache
-_site
-
-# RubyGems
-*.gem
-
-# NPM dependencies
-node_modules
-package-lock.json
-
-# IDE configurations
+# IDE
 .idea
 .vscode
-
-# Misc
-# assets/js/dist
-
-
+.DS_Store

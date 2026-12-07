@@ -1,0 +1,91 @@
+# Blowfish 파라미터. blowfish.page 의 "Blog" 탭 모양(어두운 그라데이션 배경 + 떠 있는 헤더
+# + 썸네일 카드 그리드)에 맞춘 값이다. 전체 옵션: https://blowfish.page/docs/configuration/
+colorScheme = "burufugu"
+defaultAppearance = "dark"
+autoSwitchAppearance = false   # OS 가 라이트여도 다크로 시작 (헤더의 버튼으로 전환 가능)
+
+enableSearch = true
+enableCodeCopy = true
+mainSections = ["posts"]
+
+# blowfish.page 의 보라·파랑 그라데이션 배경 (테마 exampleSite 의 MIT 에셋)
+defaultBackgroundImage = "images/site-background.svg"
+backgroundCanvas = true
+
+highlightCurrentMenuArea = true
+smartTOC = true
+
+[header]
+  layout = "floating"
+
+[footer]
+  showMenu = true
+  showCopyright = true
+  showThemeAttribution = true
+  showAppearanceSwitcher = true
+  showScrollToTop = true
+
+[homepage]
+  layout = "profile"
+  showRecent = true
+  showRecentItems = 9
+  showMoreLink = true
+  showMoreLinkDest = "/posts/"
+  cardView = true
+  cardViewScreenWidth = false
+
+[article]
+  showDate = true
+  showDateUpdated = false
+  showAuthor = false
+  showHero = true
+  heroStyle = "big"
+  showBreadcrumbs = true
+  showDraftLabel = true
+  showEdit = false
+  showHeadingAnchors = true
+  showPagination = true
+  showReadingTime = true
+  showReadingProgress = true
+  showTableOfContents = true
+  showRelatedContent = true
+  relatedContentLimit = 3
+  showTaxonomies = true
+  showWordCount = false
+  showComments = true   # layouts/partials/comments.html (utterances)
+  sharingLinks = false
+  showZenMode = false
+  showViews = false
+  showLikes = false
+
+[list]
+  showHero = false
+  showBreadcrumbs = false
+  showSummary = false
+  showTableOfContents = false
+  showCards = true
+  groupByYear = false
+  cardView = true
+  cardViewScreenWidth = false
+  constrainItemsWidth = false
+  showViews = false
+  showLikes = false
+
+[sitemap]
+  excludedKinds = []
+
+[taxonomy]
+  showTermCount = true
+  cardView = false
+
+[term]
+  groupByYear = false
+  cardView = true
+  cardViewScreenWidth = false
+
+# 이전 사이트(Chirpy)의 _includes/head.html 에 있던 Umami 그대로.
+# enableTrackEvent 는 끔: 켜면 페이지뷰 외에 커스텀 이벤트를 하나 더 보내서 집계가 달라진다.
+[umamiAnalytics]
+  websiteid = "e131cbf6-06e4-4ebf-91d7-c498b012b8ac"
+  domain = "cloud.umami.is"
+  enableTrackEvent = false

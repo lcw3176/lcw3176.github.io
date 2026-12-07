@@ -1,0 +1,12 @@
+[goldmark]
+  [goldmark.renderer]
+    unsafe = true   # 옛 글에 들어있는 <img>, <iframe> 등 HTML 을 그대로 렌더
+  [goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
+
+[highlight]
+  noClasses = false
+
+[tableOfContents]
+  startLevel = 2
+  endLevel = 4

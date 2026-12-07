@@ -1,0 +1,20 @@
+[[main]]
+  name = "글"
+  pageRef = "posts"
+  weight = 10
+
+[[main]]
+  name = "카테고리"
+  pageRef = "categories"
+  weight = 20
+
+[[main]]
+  name = "태그"
+  pageRef = "tags"
+  weight = 30
+
+[[main]]
+  identifier = "github"
+  pre = "github"
+  url = "https://github.com/lcw3176"
+  weight = 90
