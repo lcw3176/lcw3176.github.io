@@ -1,0 +1,76 @@
+# Pages CMS 설정 — https://app.pagescms.org 에서 이 저장소를 열면 글쓰기 화면이 됩니다.
+# 문서: https://pagescms.org/docs/configuration/
+#
+# 함정 메모 (Pages CMS 소스 확인, 2026-12):
+# - 기본값은 "저장 시 아래 fields 에 없는 front matter 키를 지운다". 기존 글의 layout 등을
+#   지키려고 settings.content.merge: true 를 켜 둠. 끄지 말 것.
+# - 파일명 슬러그는 NFKD 정규화를 거쳐서, 한글 제목을 {primary} 로 쓰면 자모가 분리된
+#   파일명(ㅎㅏㄴ...)이 생긴다. 그래서 영문 url_slug 를 따로 받아 파일명에 쓴다.
+#   Jekyll 은 front matter 의 `slug` 키를 주소로 쓰므로, 일부러 이름을 url_slug 로 피했다
+#   (기존 글을 수정하다 slug 가 생기면 그 글 주소가 바뀜).
+# - 파일명의 {year}-{month}-{day} 는 UTC 기준 "생성 시각"이다. 한국 아침 9시 전에 만들면
+#   하루 전 날짜가 붙지만, 글 날짜는 front matter date 가 이기고 permalink 에 날짜가 없어서 무해.
+
+settings:
+  content:
+    merge: true
+
+media:
+  - name: posts
+    label: 글 이미지
+    input: assets/img/posts
+    output: /assets/img/posts
+    rename: safe
+
+content:
+  - name: posts
+    label: 글
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{fields.url_slug}.md"
+    view:
+      primary: title
+      fields: [title, date, categories]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: url_slug
+        label: 주소 (영문)
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+          message: "영문 소문자·숫자·하이픈만 (예: one-week-launch)"
+        description: "새 글의 파일명·주소가 됩니다 (`/posts/one-week-launch/`). 만든 뒤엔 바꿔도 주소가 안 바뀝니다."
+      - name: date
+        label: 날짜
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: categories
+        label: 카테고리
+        type: select
+        options:
+          multiple: true
+          values: [Backend, Devops, Language, DB, OS, Hardware, ETC]
+      - name: tags
+        label: 태그
+        type: string
+        list: true
+      - name: image
+        label: 대표 이미지
+        type: image
+        options:
+          media: posts
+      - name: body
+        label: 본문
+        type: rich-text
+        options:
+          media: posts
