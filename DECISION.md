@@ -41,6 +41,9 @@
    `layouts/_partials/functions/thumb.html` 은 요청 폭이 원본보다 크면 원본 폭에서 잘라만 낸다.
    카드 4:3, 메인 글 4:3, 공유 미리보기 1200×630(jpg — 카카오톡 미리보기가 webp 를 못 읽을 수 있음).
 7. Umami 는 `hugo.IsProduction` 일 때만 넣는다. `hugo server` 로 보는 동안 집계가 오염되지 않게.
+8. **휴대폰 사진은 EXIF 회전 정보로만 세워져 있다.** 브라우저는 원본을 알아서 돌리지만 Hugo 가 잘라
+   만든 썸네일은 EXIF 가 빠져 눕는다("어쩌다 퇴사"). `thumb.html` 에서 자르기 전에
+   `images.AutoOrient` 를 건다. 옮길 때 93개 중 이 한 장만 해당(Orientation=6).
 
 ### 로컬 실행
 

@@ -10,6 +10,10 @@
 {{ $out := dict }}
 {{ $src := "" }}
 {{ with .page.Params.featureimage }}{{ $src = resources.Get . }}{{ end }}
+{{/* 함정: 휴대폰 사진은 픽셀을 눕혀 저장하고 EXIF Orientation 으로 "돌려서 보여라"만 적어 둔다.
+     브라우저는 원본을 알아서 돌리지만, Hugo 가 잘라 새로 만든 이미지는 EXIF 가 빠져 누운 채로 나온다
+     ("어쩌다 퇴사" 썸네일). 자르기 전에 AutoOrient 로 픽셀 자체를 돌려 둔다. */}}
+{{ with $src }}{{ if eq .MediaType.SubType "jpeg" }}{{ $src = .Filter images.AutoOrient }}{{ end }}{{ end }}
 {{ with $src }}
   {{ $ratio := $.ratio }}
   {{ $w := math.Min $.w .Width }}
