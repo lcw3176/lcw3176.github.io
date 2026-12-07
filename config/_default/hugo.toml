@@ -26,7 +26,7 @@ enableEmoji = true
 [outputs]
   home = ["HTML", "RSS"]
 
-# 새 글 주소: /posts/<slug>/  (Pages CMS 의 "주소 (영문)" 칸 = slug)
+# 새 글 주소: /posts/<제목>/  (front matter slug 가 있으면 그것, 없으면 제목을 주소로. 한글 그대로)
 # 이전 사이트에서 옮겨온 93개 글은 front matter 의 url: 로 옛 주소를 그대로 쓴다.
 [permalinks]
   posts = "/posts/:slug/"
