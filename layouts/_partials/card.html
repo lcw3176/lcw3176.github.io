@@ -1,0 +1,19 @@
+{{/* 그리드 카드. 표시 폭 ~360px → 2배 해상도용으로 720px 요청 (원본이 작으면 원본 폭) */}}
+{{ $p := . }}
+<article class="card">
+  <a href="{{ $p.RelPermalink }}" class="card-link">
+    <div class="thumb">
+      {{ with partial "functions/thumb.html" (dict "page" $p "w" 720 "ratio" 0.75) }}
+        <img src="{{ .url }}" width="{{ .w }}" height="{{ .h }}" alt="" loading="lazy" decoding="async">
+      {{ else }}
+        <div class="thumb-empty">{{ substr $p.Title 0 1 }}</div>
+      {{ end }}
+    </div>
+    <div class="card-body">
+      {{ with $p.Params.categories }}<span class="eyebrow">{{ index . 0 }}</span>{{ end }}
+      <h3 class="card-title">{{ $p.Title }}</h3>
+      <p class="card-summary">{{ $p.Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 120 }}</p>
+      <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time>
+    </div>
+  </a>
+</article>

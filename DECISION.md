@@ -1,18 +1,24 @@
 # 결정 기록
 
-## 2026-12 Jekyll(Chirpy) → Hugo(Blowfish) 이전
+## 2026-12 Jekyll(Chirpy) → Hugo + 자체 레이아웃
 
-**왜**: Chirpy 디자인에 질렸고, blowfish.page 의 Blog 탭(어두운 그라데이션 배경 + 떠 있는 헤더 +
-썸네일 카드 그리드) 모양을 원했다. Blowfish 는 그 화면을 만든 테마 그 자체라 설정만 맞추면 된다.
-비슷한 Astro 테마(Devosfera, Astro Haze 등)는 아직 작고 신생이라 또 갈아탈 위험이 있었다.
+**왜**: Chirpy 디자인에 질렸다. 기성 테마를 실제 글로 얹어 비교해 봤지만 전부 탈락:
+- Blowfish: 다크 톤이 글과 안 어울렸고, 썸네일을 600px·전폭으로 늘려서 뭉개졌다.
+- Congo / astro-erudite: 깔끔하지만 원하는 느낌(회사 기술블로그)이 아니었다.
+원한 건 카카오페이 기술블로그처럼 "메인 글 하나 + 아래 2~3열 카드". 이 구조의 기성 테마는
+신생(별 0)이거나 이미지를 전폭으로 늘리는 것뿐이라, 테마 없이 `layouts/` 에 직접 짰다.
+의존성이 Hugo 하나라 테마 업데이트로 깨질 일이 없다.
 
 **글쓰기**: Pages CMS (app.pagescms.org) 로 웹에서 쓴다. 설정은 `.pages.yml`.
 
 ### 구조
 
-- 글: `content/posts/*.md` / 이미지: `static/img/posts/` / 테마: `themes/blowfish` (git submodule, v3.12.0 고정)
-- 설정: `config/_default/` (hugo·params·languages.ko·menus.ko·markup)
-- 댓글: `layouts/partials/comments.html` (utterances, pathname 매핑)
+- 글: `content/posts/*.md` / 이미지: `static/img/posts/`
+- 레이아웃: `layouts/` (home·section·term·taxonomy·page·404 + `_partials/`), 스타일: `assets/css/`
+  (1-main.css 디자인, 2-chroma.css 코드 하이라이트 — 파일명 순서로 합쳐진다)
+- 설정: `config/_default/` (hugo·languages.ko·menus.ko·markup). 사이트 값은 hugo.toml `[params]`
+- 홈 맨 위 글: front matter `featured: true` 중 최신, 없으면 최신 글
+- 댓글: `layouts/page.html` 의 utterances (pathname 매핑)
 - 배포: `.github/workflows/hugo.yml` → GitHub Pages (main 푸시 시)
 - 일회성 변환 스크립트: `tools/migrate_from_jekyll.py` (다시 돌릴 일 없음, 기록용)
 
@@ -22,8 +28,8 @@
    바꾸는 등 규칙이 다르다("그래도, 내일은 아닐거야" → `그래도,-내일은-아닐거야`). 옮긴 93개 글은
    front matter `url:` 로 실제 옛 주소를 고정했다. utterances 가 pathname 으로 이슈를 찾기 때문에
    주소가 바뀌면 댓글이 끊긴다. 옛 `/page2/`~`/page10/` 은 `/posts/` 로 리다이렉트.
-2. **Blowfish 대표 이미지는 "리소스"로만 찾는다.** `static/` 의 파일은 리소스가 아니라서 썸네일이
-   에러 없이 빠진다. `static/img` 를 `assets/img` 로도 마운트했다 (`hugo.toml` 의 module.mounts).
+2. **대표 이미지는 "리소스"(resources.Get)로 처리해야 자르고 줄일 수 있는데, `static/` 의 파일은
+   리소스가 아니다.** `static/img` 를 `assets/img` 로도 마운트했다 (`hugo.toml` 의 module.mounts).
 3. **대표 이미지를 외부 URL 로 두지 않는다.** GitHub 첨부 URL 은 바뀔 수 있고 빌드마다 원격으로
    받는다. 옮길 때 93개를 전부 `static/img/posts/` 로 내려받았다. 위키미디어는 정해진 썸네일 폭만
    허용해서 1200px 요청이 400 을 냈다 (1280px 로 받음).
@@ -31,14 +37,13 @@
    (안 그러면 옛 글의 `url:` 이 사라져 주소·댓글이 끊긴다).
 5. **Pages CMS 는 한글 제목을 NFKD 로 슬러그화해서 자모가 분리된다.** 새 글은 영문 `slug` 를
    따로 받아 파일명·주소로 쓴다.
-6. **Blowfish 는 지원 Hugo 범위가 있다** (`themes/blowfish/config.toml` 의 min/max, v3.12.0 은
-   0.168.0~0.171.0). 범위 밖이면 경고만 내고 빌드는 된다. 워크플로의 `HUGO_VERSION` 을 같이 올릴 것.
-7. Umami 는 Blowfish 내장 설정을 쓰되 `enableTrackEvent = false` — 켜면 페이지뷰 외 이벤트가 하나 더
-   가서 이전 사이트와 집계가 달라진다.
+6. **옛 썸네일 대부분이 512px 안팎이다.** 원본보다 크게 늘리면 뭉개진다(Blowfish 에서 겪음).
+   `layouts/_partials/functions/thumb.html` 은 요청 폭이 원본보다 크면 원본 폭에서 잘라만 낸다.
+   카드 4:3, 메인 글 4:3, 공유 미리보기 1200×630(jpg — 카카오톡 미리보기가 webp 를 못 읽을 수 있음).
+7. Umami 는 `hugo.IsProduction` 일 때만 넣는다. `hugo server` 로 보는 동안 집계가 오염되지 않게.
 
 ### 로컬 실행
 
 ```bash
-git submodule update --init
 hugo server
 ```

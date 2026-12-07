@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{/* 메인 글: featured: true 인 가장 최근 글, 없으면 최신 글 */}}
+{{ $featured := index (where $posts "Params.featured" true) 0 | default (index $posts 0) }}
+{{ $rest := where $posts "RelPermalink" "ne" $featured.RelPermalink }}
+
+<section class="intro container">
+  <h1>{{ site.Title }}</h1>
+  <p>{{ site.Params.description }}</p>
+</section>
+
+{{ with $featured }}
+<section class="container">
+  <article class="featured">
+    <a href="{{ .RelPermalink }}" class="featured-thumb thumb" aria-hidden="true" tabindex="-1">
+      {{/* 표시 폭 ~540px. 2배는 원본이 작아 못 쓰므로 원본 폭 한도에서 자른다 */}}
+      {{ with partial "functions/thumb.html" (dict "page" . "w" 1080 "ratio" 0.75) }}
+        <img src="{{ .url }}" width="{{ .w }}" height="{{ .h }}" alt="" fetchpriority="high">
+      {{ end }}
+    </a>
+    <div class="featured-body">
+      {{ with .Params.categories }}<span class="eyebrow">{{ index . 0 }}</span>{{ end }}
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p>{{ .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 180 }}</p>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+    </div>
+  </article>
+</section>
+{{ end }}
+
+<section class="container section">
+  <div class="section-head">
+    <h2>최근 글</h2>
+  </div>
+  {{ partial "category-tabs.html" (dict "current" "") }}
+  <div class="grid">
+    {{ range first 9 $rest }}{{ partial "card.html" . }}{{ end }}
+  </div>
+  <div class="more">
+    <a href="{{ (site.GetPage "/posts").RelPermalink }}" class="button">전체 글 보기 →</a>
+  </div>
+</section>
+{{ end }}

@@ -1,5 +1,4 @@
-# Hugo + Blowfish 설정. 테마 문서: https://blowfish.page/docs/
-theme = "blowfish"
+# Hugo 설정. 테마 없이 layouts/ 의 자체 레이아웃을 쓴다 (카카오페이 기술블로그 같은 메인 글 + 카드 그리드).
 baseURL = "https://lcw3176.github.io/"
 defaultContentLanguage = "ko"
 timeZone = "Asia/Seoul"
@@ -10,7 +9,7 @@ hasCJKLanguage = true   # 한글 읽는 시간·요약 길이를 글자 기준�
 enableEmoji = true
 
 [pagination]
-  pagerSize = 12
+  pagerSize = 1000   # 목록은 한 페이지에 전부 (카테고리 탭은 JS 필터)
 
 [imaging]
   anchor = "Center"
@@ -25,14 +24,14 @@ enableEmoji = true
   priority = 0.5
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]   # JSON = 검색 인덱스
+  home = ["HTML", "RSS"]
 
 # 새 글 주소: /posts/<slug>/  (Pages CMS 의 "주소 (영문)" 칸 = slug)
 # 이전 사이트에서 옮겨온 93개 글은 front matter 의 url: 로 옛 주소를 그대로 쓴다.
 [permalinks]
   posts = "/posts/:slug/"
 
-# 함정: 대표 이미지(featureimage)는 Blowfish 가 "리소스"로 찾는다. static/ 에 둔 파일은
+# 함정: 대표 이미지(featureimage)는 레이아웃이 "리소스"(resources.Get)로 찾는다. static/ 에 둔 파일은
 # 리소스가 아니라서 썸네일이 조용히 빠진다. static/img 를 assets/img 로도 마운트해서
 # Pages CMS 가 올린 이미지가 카드 썸네일로도, 본문 이미지(정적 파일)로도 쓰이게 한다.
 [module]
@@ -58,3 +57,11 @@ enableEmoji = true
   [[related.indices]]
     name = "date"
     weight = 10
+
+[params]
+  description = "ColdRain 의 개발 블로그"
+  githubURL = "https://github.com/lcw3176"
+  utterancesRepo = "lcw3176/lcw3176.github.io"
+  umamiWebsiteID = "e131cbf6-06e4-4ebf-91d7-c498b012b8ac"
+  # 홈 상단 탭 순서. 여기 없는 카테고리는 뒤에 붙는다.
+  categoryOrder = ["Backend", "Devops", "Language", "DB", "OS", "Hardware", "ETC"]

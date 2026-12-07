@@ -11,6 +11,7 @@
 # - 파일명의 {year}-{month}-{day} 는 UTC 기준 "생성 시각"이다. 주소·글 날짜와 무관해서 무해.
 # - 이미지는 static/img/posts 에 올라간다. Hugo 설정에서 static/img 를 assets/img 로도
 #   마운트해 두었기 때문에 대표 이미지(카드 썸네일)로도 쓸 수 있다 (config/_default/hugo.toml).
+# - 대표 이미지는 카드에서 4:3 으로 가운데가 잘린다. 가로 720px 이상이면 가장 선명하다.
 
 settings:
   content:
@@ -71,6 +72,9 @@ content:
         type: image
         options:
           media: posts
+      - name: featured
+        label: 홈 맨 위에 고정 (체크한 글 중 최신 1개, 없으면 최신 글)
+        type: boolean
       - name: draft
         label: 임시저장 (체크하면 사이트에 안 보임)
         type: boolean

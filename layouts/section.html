@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="container page-head">
+  <h1>{{ .Title }}</h1>
+  <p class="muted">{{ len .RegularPages }}개의 글</p>
+</section>
+<section class="container section">
+  {{ partial "category-tabs.html" (dict "current" "") }}
+  <div class="grid">
+    {{ range .RegularPages }}{{ partial "card.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}

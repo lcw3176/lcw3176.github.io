@@ -1,0 +1,17 @@
+{{/* 카테고리 탭: 링크라서 JS 없이 동작. 현재 페이지(.current)의 탭이 활성화된다. */}}
+{{ $current := .current }}
+{{ $order := site.Params.categoryOrder }}
+{{ $terms := site.Taxonomies.categories }}
+<nav class="tabs" aria-label="카테고리">
+  <a href="{{ (site.GetPage "/posts").RelPermalink }}" class="{{ if eq $current "" }}active{{ end }}">전체 <span>{{ len (where site.RegularPages "Section" "posts") }}</span></a>
+  {{ range $order }}
+    {{ with index $terms (urlize . | lower) }}
+      <a href="{{ .Page.RelPermalink }}" class="{{ if eq $current .Page.Title }}active{{ end }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
+    {{ end }}
+  {{ end }}
+  {{ range $terms.ByCount }}
+    {{ if not (in $order .Page.Title) }}
+      <a href="{{ .Page.RelPermalink }}" class="{{ if eq $current .Page.Title }}active{{ end }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
+    {{ end }}
+  {{ end }}
+</nav>

@@ -1,0 +1,37 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
+<title>{{ $title }}</title>
+{{ $desc := site.Params.description }}
+{{ if .IsPage }}{{ $desc = .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 150 }}{{ end }}
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+
+{{/* Open Graph — 공유 미리보기 썸네일은 대표 이미지. 카카오톡 등 일부 미리보기가 webp 를 못 읽을 수 있어 jpg 로 */}}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+<meta property="og:locale" content="ko_KR">
+{{ with partial "functions/thumb.html" (dict "page" . "w" 1200 "ratio" 0.525 "fmt" "jpg") }}
+  <meta property="og:image" content="{{ .abs }}">
+  <meta name="twitter:card" content="summary_large_image">
+{{ end }}
+{{ if .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+{{ $css := resources.Match "css/*.css" | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+{{/* Umami — 이전 사이트와 같은 사이트 ID. hugo server(개발)에서는 집계가 오염되지 않게 넣지 않는다. */}}
+{{ if and hugo.IsProduction site.Params.umamiWebsiteID }}
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ site.Params.umamiWebsiteID }}"></script>
+{{ end }}

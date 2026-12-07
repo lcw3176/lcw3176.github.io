@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ $isCategory := eq .Data.Plural "categories" }}
+<section class="container page-head">
+  <span class="eyebrow">{{ cond $isCategory "카테고리" "태그" }}</span>
+  <h1>{{ if not $isCategory }}#{{ end }}{{ .Title }}</h1>
+  <p class="muted">{{ len .Pages }}개의 글</p>
+</section>
+<section class="container section">
+  {{ if $isCategory }}{{ partial "category-tabs.html" (dict "current" .Title) }}{{ end }}
+  <div class="grid">
+    {{ range .Pages }}{{ partial "card.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}

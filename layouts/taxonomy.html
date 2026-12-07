@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="container page-head">
+  <h1>{{ .Title }}</h1>
+</section>
+<section class="container section">
+  <div class="chips large">
+    {{ range .Data.Terms.ByCount }}
+      <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

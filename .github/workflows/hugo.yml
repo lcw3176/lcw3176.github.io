@@ -19,8 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Blowfish v3.12.0 이 지원하는 Hugo 범위가 0.168.0 ~ 0.171.0 (themes/blowfish/config.toml).
-  # 테마를 올리면 이 값도 같이 확인할 것. 범위 밖이면 경고만 뜨고 화면이 조용히 깨질 수 있다.
+  # 로컬에서 검증한 버전으로 고정. 올릴 때는 로컬에서 같은 버전으로 빌드해 보고 올릴 것.
   HUGO_VERSION: 0.171.0
 
 jobs:
@@ -29,7 +28,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive # themes/blowfish
           fetch-depth: 0
 
       - name: Install Hugo (extended)

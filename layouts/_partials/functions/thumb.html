@@ -1,0 +1,24 @@
+{{/*
+  대표 이미지(front matter featureimage: /img/posts/...)를 비율에 맞춰 잘라 돌려준다.
+  입력: dict "page" "w"(원하는 가로 px) "ratio"(세로/가로) ["fmt"(기본 webp)]
+  반환: dict url abs w h  (이미지가 없으면 빈 dict)
+
+  함정: 옛 썸네일 대부분이 512px 안팎이라, 원하는 폭이 원본보다 크면 늘리지 않고 원본 폭에서 자른다.
+  (Blowfish 시절 600px·전폭으로 늘려서 뭉개졌던 문제. 화면 표시는 CSS 가 하므로 업스케일 이득이 없다.)
+  static/img 는 assets/img 로도 마운트돼 있어 resources.Get 으로 잡힌다 (config/_default/hugo.toml).
+*/}}
+{{ $out := dict }}
+{{ $src := "" }}
+{{ with .page.Params.featureimage }}{{ $src = resources.Get . }}{{ end }}
+{{ with $src }}
+  {{ $ratio := $.ratio }}
+  {{ $w := math.Min $.w .Width }}
+  {{ $h := math.Round (mul $w $ratio) }}
+  {{ if gt $h .Height }}
+    {{ $h = .Height }}
+    {{ $w = math.Round (div $h $ratio) }}
+  {{ end }}
+  {{ $img := .Process (printf "fill %dx%d Center %s q85" (int $w) (int $h) ($.fmt | default "webp")) }}
+  {{ $out = dict "url" $img.RelPermalink "abs" $img.Permalink "w" $img.Width "h" $img.Height }}
+{{ end }}
+{{ return $out }}
