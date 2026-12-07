@@ -4,13 +4,11 @@
 {{ $featured := index (where $posts "Params.featured" true) 0 | default (index $posts 0) }}
 {{ $rest := where $posts "RelPermalink" "ne" $featured.RelPermalink }}
 
-<section class="intro container">
-  <h1>{{ site.Title }}</h1>
-  <p>{{ site.Params.description }}</p>
-</section>
+{{/* 화면에 보이는 소개 문구는 뺐다(사용자 요청). 검색엔진·스크린리더용 제목만 남긴다. */}}
+<h1 class="sr-only">{{ site.Title }}</h1>
 
 {{ with $featured }}
-<section class="container">
+<section class="container home-top">
   <article class="featured">
     <a href="{{ .RelPermalink }}" class="featured-thumb thumb" aria-hidden="true" tabindex="-1">
       {{/* 표시 폭 ~540px. 2배는 원본이 작아 못 쓰므로 원본 폭 한도에서 자른다 */}}

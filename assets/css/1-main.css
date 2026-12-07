@@ -62,10 +62,10 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .button:hover { background: var(--line); }
 .more { text-align: center; margin-top: 56px; }
 
-/* ── 홈 소개 ── */
-.intro { padding-top: 64px; padding-bottom: 40px; }
-.intro h1 { font-size: clamp(36px, 5vw, 52px); font-weight: 800; margin: 0; letter-spacing: -0.04em; }
-.intro p { margin: 10px 0 0; font-size: 18px; color: var(--sub); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ── 홈 상단 ── */
+.home-top { padding-top: 56px; }
 
 /* ── 메인 글 (홈 상단) ── */
 .featured {
@@ -199,8 +199,7 @@ a:hover .thumb img, .featured-thumb:hover img { transform: scale(1.04); }
   .header-inner { height: 56px; }
   .logo { font-size: 19px; }
   .nav a { padding: 6px 8px; font-size: 14px; }
-  .intro { padding-top: 40px; padding-bottom: 28px; }
-  .intro p { font-size: 16px; }
+  .home-top { padding-top: 28px; }
   .grid { grid-template-columns: 1fr; gap: 40px; }
   .featured-thumb { border-radius: 18px; }
   .prose { font-size: 16px; line-height: 1.8; }
