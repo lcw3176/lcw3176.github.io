@@ -9,5 +9,12 @@
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
+  {{/* hit.kmapshot.com 방문 카운터 — 이전 Chirpy 의 _includes/head.html 에 있던 숨김 배지 그대로.
+       url 파라미터는 페이지별이 아니라 사이트 루트 고정(예전과 같은 집계 키). display:none 이어도 브라우저가
+       이미지를 요청하므로 카운트된다. Jekyll→Hugo 이전 때 Umami 만 옮기고 이건 빠뜨렸었다(2026-12-08 복구).
+       hugo server 로 보는 동안 카운트가 오르지 않게 프로덕션 빌드에만 넣는다. */}}
+  {{ if hugo.IsProduction }}
+    <a href="https://hit.kmapshot.com" aria-hidden="true" tabindex="-1"><img src="https://hit.kmapshot.com/api/badge/svg?url=https://lcw3176.github.io" alt="" style="display:none;"></a>
+  {{ end }}
 </body>
 </html>

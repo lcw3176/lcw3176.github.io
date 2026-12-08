@@ -46,6 +46,10 @@
    만든 썸네일은 EXIF 가 빠져 눕는다("어쩌다 퇴사"). `thumb.html` 에서 자르기 전에
    `images.AutoOrient` 를 건다. 옮길 때 93개 중 이 한 장만 해당(Orientation=6).
 
+9. **이전할 때 옛 사이트 `<head>` 에 직접 박힌 추적 코드를 전부 옮겼는지 확인할 것.** Umami 만 옮기고
+   `hit.kmapshot.com` 숨김 배지(방문 카운터)를 빠뜨려 이틀간 카운트가 끊겼다. 지금은 `layouts/baseof.html`
+   맨 아래에 있다 (Umami 는 `_partials/head.html`). 둘 다 프로덕션 빌드에만 들어간다.
+
 ### 로컬 실행
 
 ```bash
