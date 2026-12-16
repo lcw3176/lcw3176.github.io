@@ -16,8 +16,16 @@
 <meta property="og:locale" content="ko_KR">
 {{ with partial "functions/thumb.html" (dict "page" . "w" 1200 "ratio" 0.525 "fmt" "jpg") }}
   <meta property="og:image" content="{{ .abs }}">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:width" content="{{ .w }}">
+  <meta property="og:image:height" content="{{ .h }}">
+{{ else }}
+  {{/* 함정: 홈·목록·대표 이미지 없는 글에 og:image 가 없으면, 공유 앱이 본문에서 아무 <img> 나 골라 쓴다.
+       숨겨 둔 hit.kmapshot 방문 배지(baseof.html)가 썸네일로 잡혔었다. 그래서 모든 페이지에 반드시 넣는다. */}}
+  <meta property="og:image" content="{{ "img/og-default.jpg" | absURL }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 {{ end }}
+<meta name="twitter:card" content="summary_large_image">
 {{ if .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
 
 <link rel="icon" href="/favicon.ico" sizes="any">
