@@ -8,5 +8,5 @@
   noClasses = false
 
 [tableOfContents]
-  startLevel = 2
+  startLevel = 1   # 함정: 글에서 큰 제목을 # 로 쓰기도 한다. 2 로 두면 그 제목들이 목차에서 통째로 빠진다
   endLevel = 4

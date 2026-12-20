@@ -1,5 +1,6 @@
 {{ define "main" }}
-{{ $hasToc := gt (len (findRE "<li>" .TableOfContents)) 2 }}
+{{/* 제목 수는 <li> 가 아니라 링크로 센다. # 없이 ## 부터 쓴 글은 Hugo 가 빈 <li> 로 한 겹 감싸서 개수가 부풀려진다. */}}
+{{ $hasToc := gt (len (findRE "<a " .TableOfContents)) 2 }}
 <div class="container post-layout{{ if $hasToc }} has-toc{{ end }}">
   <article class="post">
     <header class="post-head">

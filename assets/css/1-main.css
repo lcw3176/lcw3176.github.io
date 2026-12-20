@@ -131,6 +131,7 @@ a:hover .thumb img, .featured-thumb:hover img { transform: scale(1.04); }
 
 .prose { font-size: 17px; line-height: 1.85; color: #333d4b; }
 .prose > :first-child { margin-top: 0; }
+.prose h1 { font-size: 30px; font-weight: 700; line-height: 1.4; margin: 72px 0 18px; color: var(--text); }
 .prose h2 { font-size: 26px; font-weight: 700; line-height: 1.4; margin: 64px 0 16px; color: var(--text); }
 .prose h3 { font-size: 21px; font-weight: 700; line-height: 1.45; margin: 44px 0 12px; color: var(--text); }
 .prose h4 { font-size: 18px; font-weight: 700; margin: 32px 0 8px; color: var(--text); }
@@ -176,8 +177,15 @@ a:hover .thumb img, .featured-thumb:hover img { transform: scale(1.04); }
 .toc ul { list-style: none; margin: 0; padding: 0; }
 .toc ul ul { padding-left: 12px; }
 .toc li { margin: 6px 0; line-height: 1.5; }
-.toc a { color: var(--muted); }
-.toc a:hover { color: var(--text); }
+/* 건너뛴 단계(# 없이 ## 부터, # 다음 바로 ###)는 링크 없는 빈 li 로 나온다 → 들여쓰기·간격을 없앤다 */
+.toc li:not(:has(> a)) { margin: 0; }
+.toc li:not(:has(> a)) > ul { padding-left: 0; }
+/* 그 글에서 가장 큰 제목은 진하게, 그 아래 소제목은 흐리게 */
+.toc a { color: var(--text); font-weight: 600; }
+.toc li:has(> a) li > a { color: var(--muted); font-weight: 400; }
+.toc li:has(> a) ~ li:has(> a) { margin-top: 12px; }
+.toc li li:has(> a) ~ li:has(> a) { margin-top: 6px; }
+.toc a:hover, .toc li:has(> a) li > a:hover { color: var(--accent); }
 
 /* ── 푸터 ── */
 .site-footer { border-top: 1px solid var(--line); background: #fafbfc; }
@@ -203,6 +211,7 @@ a:hover .thumb img, .featured-thumb:hover img { transform: scale(1.04); }
   .grid { grid-template-columns: 1fr; gap: 40px; }
   .featured-thumb { border-radius: 18px; }
   .prose { font-size: 16px; line-height: 1.8; }
+  .prose h1 { font-size: 25px; margin-top: 56px; }
   .prose h2 { font-size: 22px; margin-top: 48px; }
   .prose h3 { font-size: 19px; }
   .post-layout { padding-top: 36px; }
